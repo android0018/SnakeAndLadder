@@ -6,10 +6,7 @@ import modals.Board;
 import modals.Dice;
 import modals.Player;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Deque;
-import java.util.List;
+import java.util.*;
 
 public class Game {
     private static Game instance;
@@ -79,4 +76,33 @@ public class Game {
         return;
     }
 
+    public void play(){
+        Scanner sc=new Scanner(System.in);
+        notifyOb("Game started");
+        while(!getGameStatus()){
+            Player curPlayer = getPlayers().peekFirst();
+            notifyOb(curPlayer.getPlayerName()+" Your Current Position :"+curPlayer.getPosition());
+            notifyOb("Roll the dice");
+            sc.nextLine();
+            int rolval= getDice().Roll();
+            notifyOb("Dice roll value is : "+rolval);
+            int pos=curPlayer.getPosition();
+            if(getGameRules().validMove(pos,size,rolval)){
+                int finalPos= getGameRules().calculateNewPos(pos,rolval,getBoard());
+                notifyOb(curPlayer.getPlayerName()+"'s final position : "+finalPos);
+                curPlayer.setPosition(finalPos);
+                if(getGameRules().hasWon(finalPos,size)){
+                    setGameStatus();
+                    notifyOb(curPlayer.getPlayerName()+ " Won the game");
+                }
+            }
+            else{
+                notifyOb("Invalid move");
+            }
+            getPlayers().pollFirst();
+            getPlayers().addLast(curPlayer);
+        }
+
+        notifyOb("Game over , thanks for your time");
+    }
 }

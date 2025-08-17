@@ -34,34 +34,7 @@ public class Main {
         game.getBoard().addEntity("Ladder",41,79);
         game.getBoard().addEntity("Ladder",22,58);
         game.getBoard().addEntity("Ladder",54,88);
-
-        Scanner sc=new Scanner(System.in);
-        game.notifyOb("Game started");
-        while(!game.getGameStatus()){
-            Player curPlayer = game.getPlayers().peekFirst();
-            game.notifyOb(curPlayer.getPlayerName()+" Your Current Position :"+curPlayer.getPosition());
-            game.notifyOb("Roll the dice");
-            sc.nextLine();
-            int rolval= game.getDice().Roll();
-            game.notifyOb("Dice roll value is : "+rolval);
-            int pos=curPlayer.getPosition();
-            if(game.getGameRules().validMove(pos,100,rolval)){
-                int finalPos= game.getGameRules().calculateNewPos(pos,rolval,game.getBoard());
-                game.notifyOb(curPlayer.getPlayerName()+"'s final osition : "+finalPos);
-                curPlayer.setPosition(finalPos);
-                if(game.getGameRules().hasWon(finalPos,100)){
-                    game.setGameStatus();
-                    game.notifyOb(curPlayer.getPlayerName()+ " Won the game");
-                }
-            }
-            else{
-                game.notifyOb("Invalid move");
-            }
-            game.getPlayers().pollFirst();
-            game.getPlayers().addLast(curPlayer);
-        }
-
-        game.notifyOb("Game over , thanks for your time");
+        game.play();
 
     }
 }
